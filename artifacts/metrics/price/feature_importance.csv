@@ -1,0 +1,68 @@
+feature,importance,kind
+engine_volume,0.30921356576706177,tree_feature_importance
+brand_Toyota,0.2954597416395211,tree_feature_importance
+model_Camry,0.1452738634724444,tree_feature_importance
+year,0.11753936311686239,tree_feature_importance
+mileage,0.1084088060854783,tree_feature_importance
+transmission_other,0.007081400195076324,tree_feature_importance
+transmission_automatic,0.005173853160428799,tree_feature_importance
+trim_level_premium,0.001849222533714824,tree_feature_importance
+owners_count,0.0015117702833539366,tree_feature_importance
+region_other_region,0.0011542460538208623,tree_feature_importance
+trim_level_люкс safety,0.0010723888371077042,tree_feature_importance
+body_type_sedan,0.0007870004492509888,tree_feature_importance
+body_type_hatchback,0.0006419051514539672,tree_feature_importance
+trim_level_комфорт,0.0006224266182776491,tree_feature_importance
+region_saint_petersburg,0.0005560037161854225,tree_feature_importance
+trim_level_comfort аудио,0.0004978325904621341,tree_feature_importance
+brand_Hyundai,0.00040052889749886075,tree_feature_importance
+trim_level_elegance + prestige + style,0.00021172207130917733,tree_feature_importance
+model_Solaris,0.00020378906564635094,tree_feature_importance
+trim_level_comfort,0.00019781735987803672,tree_feature_importance
+trim_level_престиж,0.00019191157489830926,tree_feature_importance
+trim_level_exclusive,0.00018725793533415727,tree_feature_importance
+region_moscow,0.00017573524871740114,tree_feature_importance
+trim_level_comfort кондиционер,0.0001628929289758948,tree_feature_importance
+trim_level_luxe,0.00014686324196966203,tree_feature_importance
+trim_level_unknown,0.0001339278801186336,tree_feature_importance
+trim_level_элеганс safety,0.00011975267411756957,tree_feature_importance
+trim_level_элеганс,0.00011718728692471462,tree_feature_importance
+trim_level_elegance + safety + prestige + style,0.00010953470543959834,tree_feature_importance
+trim_level_престиж safety,0.00010357777930939252,tree_feature_importance
+trim_level_люкс,0.00010240330435409315,tree_feature_importance
+trim_level_классик,0.00010103189351629444,tree_feature_importance
+trim_level_active,8.729513008732288e-05,tree_feature_importance
+model_Rio,7.111318465845747e-05,tree_feature_importance
+trim_level_comfort + advanced + winter,6.260102126022435e-05,tree_feature_importance
+trim_level_prestige av,5.9036715340565335e-05,tree_feature_importance
+trim_level_super series + winter,4.3273691758351356e-05,tree_feature_importance
+"trim_level_специальная серия ""10 лет""",4.109418493597062e-05,tree_feature_importance
+trim_level_prestige,3.0620680458976256e-05,tree_feature_importance
+brand_Kia,2.2770534158097017e-05,tree_feature_importance
+trim_level_active plus,1.9747060243180022e-05,tree_feature_importance
+engine_type_gasoline,1.953722136598226e-05,tree_feature_importance
+trim_level_лига европы,9.015327822389002e-06,tree_feature_importance
+trim_level_стандарт,8.878622504310501e-06,tree_feature_importance
+trim_level_элеганс плюс,8.805431387616275e-06,tree_feature_importance
+trim_level_elegance,4.7335280568272545e-06,tree_feature_importance
+trim_level_luxe 2018 fwc,2.154147453041746e-06,tree_feature_importance
+drivetrain_other,0.0,tree_feature_importance
+trim_level_comfort + winter,0.0,tree_feature_importance
+trim_level_classic audio,0.0,tree_feature_importance
+trim_level_comfort + advanced,0.0,tree_feature_importance
+trim_level_infrequent_sklearn,0.0,tree_feature_importance
+trim_level_comfort + light,0.0,tree_feature_importance
+trim_level_comfort + light + winter + safety,0.0,tree_feature_importance
+trim_level_стандарт плюс,0.0,tree_feature_importance
+trim_level_edition plus,0.0,tree_feature_importance
+trim_level_comfort + winter + safety,0.0,tree_feature_importance
+trim_level_classic,0.0,tree_feature_importance
+engine_type_hybrid,0.0,tree_feature_importance
+trim_level_elegance + safety,0.0,tree_feature_importance
+trim_level_executive safety,0.0,tree_feature_importance
+trim_level_fleet,0.0,tree_feature_importance
+trim_level_super series ii + 7” display audio,0.0,tree_feature_importance
+trim_level_super series,0.0,tree_feature_importance
+trim_level_style,0.0,tree_feature_importance
+trim_level_luxe red line,0.0,tree_feature_importance
+trim_level_elegance + safety + prestige,0.0,tree_feature_importance

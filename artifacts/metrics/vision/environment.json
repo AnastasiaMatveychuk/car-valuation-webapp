@@ -1,0 +1,16 @@
+{
+  "measured_at_utc": "2026-10-31T15:39:31.007806+00:00",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "packages": {
+    "ultralytics": "8.3.0",
+    "torch": "2.11.0+cu130",
+    "numpy": "1.26.4",
+    "PyYAML": "6.0.1"
+  },
+  "gpu": {
+    "name": "Tesla T4",
+    "memory_gib": 14.56,
+    "cuda": "13.0"
+  }
+}

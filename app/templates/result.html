@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Результат оценки</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body class="shell{% if screenshot_focus %} screenshot-focus screenshot-focus-{{ screenshot_focus }}{% endif %}">
+    <main class="page page-tight">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="AUTO VALUE - главная">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-copy"><strong>AUTO VALUE</strong><small>car valuation studio</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Основная навигация">
+          <a href="/#assessment-form">Оценка</a>
+          <a href="/history">История</a>
+          <a href="/docs">API</a>
+        </nav>
+        <a class="header-cta" href="/">Новая оценка <span aria-hidden="true">&#8599;</span></a>
+      </header>
+
+      <section class="result-hero">
+        <div>
+          <p class="eyebrow">Assessment / #{{ assessment.assessment_id }}</p>
+          <h1>{{ assessment.brand }} {{ assessment.model }}, {{ assessment.year }}</h1>
+          <p class="lead">Результат сформирован {{ assessment.created_at.strftime('%d.%m.%Y %H:%M:%S') }} UTC.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="secondary-button" href="/">Новая оценка</a>
+          <a class="secondary-button" href="/history">История</a>
+        </div>
+      </section>
+
+      <section class="notice-card">
+        <strong>Предварительная экспресс-оценка.</strong>
+        Расчет не заменяет профессиональную техническую диагностику, юридическую проверку автомобиля и официальную оценочную экспертизу.
+      </section>
+
+      <section class="detector-card">
+        <div>
+          <p class="section-tag">Режим анализа изображения</p>
+          <strong>{{ detector_mode_labels.get(assessment.detector_mode, assessment.detector_mode) }}</strong>
+        </div>
+        {% if assessment.detector_warning %}
+        <p>{{ assessment.detector_warning }}</p>
+        {% endif %}
+      </section>
+
+      <section id="price-summary" class="result-grid">
+        <article class="card highlight">
+          <p class="section-tag">Предварительный прогноз стоимости</p>
+          <h2>{{ "{:,.0f}".format(assessment.forecast_price).replace(",", " ") }} ₽</h2>
+          <p class="supporting">
+            Диапазон:
+            {{ "{:,.0f}".format(assessment.price_range.min).replace(",", " ") }} –
+            {{ "{:,.0f}".format(assessment.price_range.max).replace(",", " ") }} ₽
+          </p>
+          <div class="stat-stack">
+            <div><span>Фото в заключении</span><strong>{{ assessment.visual_summary.photo_count }}</strong></div>
+            <div><span>Выявлено объектов</span><strong>{{ assessment.visual_summary.detections_count }}</strong></div>
+            <div><span>Детектор</span><strong>{{ assessment.detector_mode }}</strong></div>
+            <div><span>Модель цены</span><strong>{{ assessment.price_model_mode }}</strong></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="section-tag">Входные параметры</p>
+          <div class="definition-grid">
+            {% for key, value in assessment.request_snapshot.items() if key not in ("image_name", "image_names") %}
+            <div>
+              <span>{{ key }}</span>
+              <strong>{{ value if value not in (None, "") else "—" }}</strong>
+            </div>
+            {% endfor %}
+          </div>
+        </article>
+      </section>
+
+      <section id="detection" class="result-grid">
+        <article class="card media-card">
+          <p class="section-tag">Проанализированные ракурсы</p>
+          <div class="photo-analysis-gallery">
+            {% for photo in assessment.photo_results %}
+            <article class="photo-analysis-card">
+              <h3>Ракурс {{ photo.photo_index }}</h3>
+              <p class="supporting">{{ photo.image_name }}</p>
+              <div class="image-columns">
+                <figure>
+                  <figcaption>Исходное фото</figcaption>
+                  <img src="{{ photo.image_path }}" alt="Загруженное фото автомобиля, ракурс {{ photo.photo_index }}" />
+                </figure>
+                <figure>
+                  <figcaption>Результат детекции</figcaption>
+                  <img src="{{ photo.annotated_image_path }}" alt="Разметка дефектов на ракурсе {{ photo.photo_index }}" />
+                </figure>
+              </div>
+              {% set photo_summary = photo.get("visual_summary", {}) %}
+              {% if photo_summary.get("conclusion") %}
+              <p class="supporting">{{ photo_summary.get("conclusion") }}</p>
+              {% elif photo.get("detected_defects") %}
+              <p class="supporting">По этому ракурсу сохранены результаты детекции; подробности приведены в общей таблице ниже.</p>
+              {% else %}
+              <p class="supporting">По этому ракурсу отсутствуют сохранённые детекции видимых повреждений.</p>
+              {% endif %}
+              {% if photo.quality_warnings %}
+              <ul class="feature-list">
+                {% for warning in photo.quality_warnings %}
+                <li>{{ warning }}</li>
+                {% endfor %}
+              </ul>
+              {% endif %}
+            </article>
+            {% endfor %}
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="section-tag">Дефекты</p>
+          <p class="supporting">{{ assessment.visual_summary.get("conclusion", "По загруженным фотографиям сформировано визуальное заключение.") }}</p>
+          {% if assessment.detected_defects %}
+          <div class="table-scroll">
+            <table class="defect-table">
+              <thead>
+                <tr>
+                  <th>Класс</th>
+                  <th>Уверенность</th>
+                  <th>Координаты</th>
+                  <th>Покрытие рамки в кадре</th>
+                  <th>Ракурс</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for defect in assessment.detected_defects %}
+                <tr>
+                  <td>{{ defect.get("label_ru", defect_labels.get(defect["class"], defect["class"])) }}</td>
+                  <td>{{ "%.2f"|format(defect["confidence"]) }}</td>
+                  <td><code>[{{ defect["bbox"]|join(", ") }}]</code></td>
+                  <td>{{ "%.2f"|format(defect.get("area_ratio", 0) * 100) }}%</td>
+                  <td>{{ defect.get("photo_index", "—") }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% endif %}
+
+          <p class="section-tag top-gap">Визуальное заключение</p>
+          <div class="definition-grid compact">
+            <div>
+              <span>Проанализировано ракурсов</span>
+              <strong>{{ assessment.visual_summary.photo_count }}</strong>
+            </div>
+            <div>
+              <span>Ракурсов с детекциями</span>
+              <strong>{{ assessment.visual_summary.detected_photo_count }}</strong>
+            </div>
+            <div>
+              <span>Всего выявлено объектов</span>
+              <strong>{{ assessment.visual_summary.detections_count }}</strong>
+            </div>
+            <div>
+              <span>Средняя уверенность детекций</span>
+              <strong>{{ "%.2f"|format(assessment.visual_summary.avg_detection_confidence) }}</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="result-grid">
+        <article class="card">
+          <p class="section-tag">Пояснение</p>
+          <ul class="feature-list">
+            {% for item in assessment.explanation %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </article>
+
+        <article class="card">
+          <p class="section-tag">Качество входного фото</p>
+          {% if assessment.quality_warnings %}
+          <ul class="feature-list">
+            {% for warning in assessment.quality_warnings %}
+            <li>{{ warning }}</li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <p class="supporting">Критичных замечаний к качеству изображения не обнаружено.</p>
+          {% endif %}
+          <p class="supporting top-gap">Полнота данных: {{ "%.0f"|format(assessment.data_completeness * 100) }}%.</p>
+        </article>
+      </section>
+    </main>
+  </body>
+  </html>

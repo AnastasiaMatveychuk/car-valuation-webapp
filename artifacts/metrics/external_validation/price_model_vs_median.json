@@ -1,0 +1,91 @@
+{
+  "protocol": {
+    "external_cases": 30,
+    "data_source": "30 manually collected public listings excluded from price-model training",
+    "target": "published asking price in the listing",
+    "model": "Gradient Boosting trained on structured vehicle parameters",
+    "comparator": "hierarchical median by brand, model and year from the model-selection partition",
+    "photos_used_for_price_prediction": false,
+    "bootstrap_samples": 20000
+  },
+  "metrics": {
+    "gradient_boosting": {
+      "mae_rub": 152626.53,
+      "rmse_rub": 183106.98,
+      "mape_percent": 11.153
+    },
+    "median_baseline": {
+      "mae_rub": 239703.33,
+      "rmse_rub": 285578.04,
+      "mape_percent": 17.818
+    }
+  },
+  "comparison": {
+    "mae_reduction_rub": 87076.8,
+    "bootstrap_ci_95_low_rub": 32535.08,
+    "bootstrap_ci_95_high_rub": 138737.12
+  },
+  "by_brand": [
+    {
+      "brand": "Hyundai",
+      "cases": 10,
+      "gradient_boosting": {
+        "mae_rub": 163564.6,
+        "rmse_rub": 198164.95,
+        "mape_percent": 14.288
+      },
+      "median_baseline": {
+        "mae_rub": 257750.0,
+        "rmse_rub": 286990.72,
+        "mape_percent": 23.165
+      },
+      "mae_reduction_rub": 94185.4
+    },
+    {
+      "brand": "Kia",
+      "cases": 10,
+      "gradient_boosting": {
+        "mae_rub": 130433.9,
+        "rmse_rub": 144462.4,
+        "mape_percent": 10.389
+      },
+      "median_baseline": {
+        "mae_rub": 177810.0,
+        "rmse_rub": 222174.82,
+        "mape_percent": 15.184
+      },
+      "mae_reduction_rub": 47376.1
+    },
+    {
+      "brand": "Toyota",
+      "cases": 10,
+      "gradient_boosting": {
+        "mae_rub": 163881.1,
+        "rmse_rub": 201111.33,
+        "mape_percent": 8.782
+      },
+      "median_baseline": {
+        "mae_rub": 283550.0,
+        "rmse_rub": 336064.17,
+        "mape_percent": 15.106
+      },
+      "mae_reduction_rub": 119668.9
+    }
+  ],
+  "prediction_interval": {
+    "method": "split-conformal absolute residual interval",
+    "nominal_coverage": 0.95,
+    "half_width_rub": 390234.29,
+    "external_coverage_percent": 93.33
+  },
+  "provenance": {
+    "cases_with_source_url": 1,
+    "cases_with_capture_date": 1,
+    "note": "The manifest preserves only source URLs and dates available in the retained user archive; missing values are not reconstructed from current marketplace pages."
+  },
+  "limitations": [
+    "The listed price is an asking price and does not prove the price of a completed deal.",
+    "The external sample contains 30 listings and supports only a preliminary comparison.",
+    "The visual module is not used to adjust the price in this experiment."
+  ]
+}

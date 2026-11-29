@@ -1,0 +1,59 @@
+{
+  "protocol": {
+    "type": "controlled negative scenarios",
+    "source_image": "C:\\Users\\Viken\\Documents\\Codex\\2026-09-19\\ghb\\work\\program_source\\tests\\fixtures\\test_car.jpg",
+    "manual_annotation_required": false,
+    "known_conditions": [
+      "normal",
+      "dark",
+      "overexposed",
+      "blurred",
+      "too_small"
+    ]
+  },
+  "scenarios": [
+    {
+      "scenario": "control",
+      "expected_system_reaction": "no_warning",
+      "actual_warnings": "",
+      "rejected": false,
+      "validation_message": "",
+      "passed": true
+    },
+    {
+      "scenario": "dark",
+      "expected_system_reaction": "слишком темным",
+      "actual_warnings": "Изображение выглядит слишком темным, результаты могут быть менее точными.; Изображение может быть размытым, что снижает качество детекции.",
+      "rejected": false,
+      "validation_message": "",
+      "passed": true
+    },
+    {
+      "scenario": "overexposed",
+      "expected_system_reaction": "пересвеченным",
+      "actual_warnings": "Изображение выглядит пересвеченным, результаты могут быть менее точными.; Изображение может быть размытым, что снижает качество детекции.",
+      "rejected": false,
+      "validation_message": "",
+      "passed": true
+    },
+    {
+      "scenario": "blur",
+      "expected_system_reaction": "размытым",
+      "actual_warnings": "Изображение может быть размытым, что снижает качество детекции.",
+      "rejected": false,
+      "validation_message": "",
+      "passed": true
+    },
+    {
+      "scenario": "small",
+      "expected_system_reaction": "rejected",
+      "actual_warnings": "",
+      "rejected": true,
+      "validation_message": "Минимальное разрешение изображения: 640x480.",
+      "passed": true
+    }
+  ],
+  "passed_scenarios": 5,
+  "total_scenarios": 5,
+  "figure": "C:\\Users\\Viken\\Documents\\Codex\\2026-09-19\\ghb\\work\\program_source\\artifacts\\figures\\quality_scenarios\\photo_quality_negative_scenarios.png"
+}

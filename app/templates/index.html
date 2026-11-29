@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Оценка стоимости автомобиля</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body class="shell{% if screenshot_focus %} screenshot-focus screenshot-focus-{{ screenshot_focus }}{% endif %}">
+    <a class="skip-link" href="#assessment-form">Перейти к форме оценки</a>
+    <main class="page">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="AUTO VALUE - главная">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-copy"><strong>AUTO VALUE</strong><small>car valuation studio</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Основная навигация">
+          <a href="#assessment-form">Оценка</a>
+          <a href="/history">История</a>
+          <a href="/docs">API</a>
+        </nav>
+        <a class="header-cta" href="#assessment-form">Начать оценку <span aria-hidden="true">&#8599;</span></a>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Предварительный прогноз и визуальное заключение / 01</p>
+          <h1>Цена автомобиля начинается с деталей.</h1>
+          <p class="lead">
+            Укажите параметры и добавьте внешние фотографии: система строит предварительный
+            прогноз стоимости и отдельно показывает видимые признаки состояния кузова.
+          </p>
+          <div class="hero-metrics">
+            <article>
+              <span>01</span>
+              <strong>До четырех ракурсов</strong>
+            </article>
+            <article>
+              <span>02</span>
+              <strong>Детекция дефектов</strong>
+            </article>
+            <article>
+              <span>03</span>
+              <strong>Цена с пояснением</strong>
+            </article>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <p class="panel-index">/ В работе</p>
+          <div class="status-chip">Единая оценка по структурированным данным и фотографиям</div>
+          <h2>Спокойный взгляд на цену.</h2>
+          <ul class="feature-list">
+            <li>Проверяет фото и базовое качество изображения.</li>
+            <li>Анализирует видимые дефекты; режим детекции указан в результате.</li>
+            <li>Формирует воспроизводимое визуальное заключение по каждому ракурсу.</li>
+            <li>Возвращает прогноз цены, диапазон и результаты анализа фотографий.</li>
+          </ul>
+          <a class="ghost-link" href="/history">Открыть историю <span aria-hidden="true">&#8594;</span></a>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="assessment-form" class="card form-grid">
+          <div class="card-header">
+            <div>
+              <p class="section-tag">01 / Входные данные</p>
+              <h2>Соберите портрет автомобиля</h2>
+            </div>
+            <p class="supporting">Заполните основные характеристики и добавьте от одной до четырех фотографий внешнего вида.</p>
+          </div>
+
+          <label>
+            Марка *
+            <input name="brand" type="text" required autocomplete="organization" placeholder="Toyota" />
+          </label>
+          <label>
+            Модель *
+            <input name="model" type="text" required placeholder="Camry" />
+          </label>
+          <label>
+            Год выпуска *
+            <input name="year" type="number" min="1980" max="2100" required inputmode="numeric" placeholder="2018" />
+          </label>
+          <label>
+            Пробег, км *
+            <input name="mileage" type="number" min="0" required inputmode="numeric" placeholder="85000" />
+          </label>
+          <label>
+            Тип кузова *
+            <input name="body_type" type="text" required placeholder="sedan" />
+          </label>
+          <label>
+            Тип двигателя *
+            <input name="engine_type" type="text" required placeholder="gasoline" />
+          </label>
+          <label>
+            Объем двигателя
+            <input name="engine_volume" type="number" step="0.1" min="0.5" max="10" placeholder="2.5" />
+          </label>
+          <label>
+            Коробка передач *
+            <input name="transmission" type="text" required placeholder="automatic" />
+          </label>
+          <label>
+            Привод
+            <input name="drivetrain" type="text" placeholder="fwd / awd" />
+          </label>
+          <label>
+            Регион *
+            <input name="region" type="text" required placeholder="Moscow" />
+          </label>
+          <label>
+            Количество владельцев
+            <input name="owners_count" type="number" min="0" max="20" value="1" />
+          </label>
+          <label>
+            Комплектация
+            <input name="trim_level" type="text" placeholder="Prestige" />
+          </label>
+          <div class="upload-box">
+            <div>
+              <p class="section-tag">02 / Изображение</p>
+              <h3>Добавьте внешние фотографии автомобиля *</h3>
+              <p id="image-hint" class="supporting">От 1 до 4 ракурсов. Форматы: {{ allowed_extensions }}. Размер каждого файла до {{ max_upload_size_mb }} МБ. Минимум 640×480.</p>
+            </div>
+            <div>
+              <label class="file-input-label" for="image-input">Выберите фотографии автомобиля *</label>
+              <input id="image-input" name="images" type="file" accept=".jpg,.jpeg,.png,.webp" aria-describedby="image-hint form-status" required multiple />
+            </div>
+            <div id="image-preview" class="image-preview empty" role="status">Предпросмотр фотографий появится здесь</div>
+          </div>
+
+          <div class="actions">
+            <button id="submit-button" type="submit" class="primary-button">Получить оценку <span aria-hidden="true">&#8594;</span></button>
+            <a class="secondary-button" href="/history">Смотреть историю</a>
+          </div>
+          <p id="form-status" class="status-text" role="status" aria-live="polite" aria-atomic="true"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+  </html>

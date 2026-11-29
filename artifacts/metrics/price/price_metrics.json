@@ -1,0 +1,139 @@
+{
+  "dataset": {
+    "type": "real_listings",
+    "source": "https://huggingface.co/datasets/imbalet/used_cars",
+    "license": "MIT",
+    "target": "published_price_rub",
+    "rows_after_scope_filter": 6842,
+    "features": [
+      "brand",
+      "model",
+      "body_type",
+      "engine_type",
+      "transmission",
+      "region",
+      "drivetrain",
+      "trim_level",
+      "year",
+      "mileage",
+      "engine_volume",
+      "owners_count"
+    ],
+    "scope": "Kia Rio 2017–2020; Hyundai Solaris 2017–2020; Toyota Camry 2014–2018",
+    "random_state": 42,
+    "deduplication": {
+      "rows_before_deduplication": 6843,
+      "duplicate_rows_removed": 1,
+      "deduplication_key": [
+        "mark",
+        "model",
+        "year",
+        "mileage",
+        "price",
+        "region",
+        "owners",
+        "gear_type",
+        "engine",
+        "transmission",
+        "displacement",
+        "body_type_type",
+        "complectation"
+      ],
+      "deduplication_note": "Exact repeats are removed by the published-listing business key; near-duplicates cannot be resolved without a stable vehicle identifier."
+    }
+  },
+  "protocol": {
+    "outer_frozen_test": {
+      "share": 0.2,
+      "cases": 1369,
+      "stratification": "brand and model"
+    },
+    "selection_partition": {
+      "cases": 4378,
+      "cross_validation": "5-fold stratified by brand and model",
+      "search_workers": 4
+    },
+    "calibration_partition": {
+      "share_of_outer_train": 0.2,
+      "cases": 1095
+    },
+    "selection_rule": "The candidate with the minimum mean CV MAE is selected before the frozen test is observed."
+  },
+  "candidate_models": [
+    {
+      "model": "GradientBoosting",
+      "cv_mae_mean": 137283.27431664165,
+      "cv_mae_std": 3522.5212002462845,
+      "best_parameters": {
+        "regressor__learning_rate": 0.06,
+        "regressor__max_depth": 3,
+        "regressor__min_samples_leaf": 2,
+        "regressor__n_estimators": 250
+      },
+      "parameter_combinations": 16
+    },
+    {
+      "model": "ExtraTrees",
+      "cv_mae_mean": 141127.46860113033,
+      "cv_mae_std": 2295.301633884531,
+      "best_parameters": {
+        "regressor__max_features": 0.7,
+        "regressor__min_samples_leaf": 3,
+        "regressor__n_estimators": 180
+      },
+      "parameter_combinations": 8
+    },
+    {
+      "model": "RandomForest",
+      "cv_mae_mean": 141595.4027816818,
+      "cv_mae_std": 2778.4586104888353,
+      "best_parameters": {
+        "regressor__max_features": 0.7,
+        "regressor__min_samples_leaf": 3,
+        "regressor__n_estimators": 180
+      },
+      "parameter_combinations": 8
+    },
+    {
+      "model": "Ridge",
+      "cv_mae_mean": 148751.8391838334,
+      "cv_mae_std": 1415.8311782180256,
+      "best_parameters": {
+        "regressor__alpha": 1.0
+      },
+      "parameter_combinations": 4
+    }
+  ],
+  "selected_baseline_model": {
+    "name": "GradientBoosting",
+    "calibration_metrics": {
+      "mae": 134894.1995724519,
+      "rmse": 183069.0984859239,
+      "mape": 0.08558703294291253,
+      "r2": 0.8779480995549175
+    },
+    "frozen_test_metrics": {
+      "mae": 131494.10993276426,
+      "rmse": 173693.52780754273,
+      "mape": 0.08310987373998911,
+      "r2": 0.8972580639384173
+    }
+  },
+  "prediction_interval": {
+    "method": "split-conformal absolute residual interval",
+    "coverage": 0.95,
+    "half_width_rub": 390234.2936835773,
+    "calibration_cases": 1095,
+    "frozen_test_coverage_percent": 96.71,
+    "note": "The interval is calculated from absolute residuals on a separate calibration partition."
+  },
+  "functional_validation": {
+    "status": "pending",
+    "planned_cases": 30
+  },
+  "limitations": [
+    "Published listing price is an asking price, not a completed transaction price.",
+    "The monetary forecast uses structured vehicle characteristics; image analysis is reported separately.",
+    "Only exterior condition visible in submitted photos is considered."
+  ]
+}

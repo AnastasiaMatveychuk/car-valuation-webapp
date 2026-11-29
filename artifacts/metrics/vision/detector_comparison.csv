@@ -1,0 +1,3 @@
+model,precision,recall,map50,map50_95,best_weights
+yolo11n.pt,0.7384483981437246,0.6861559452376511,0.7382539851761578,0.601299651963734,/content/drive/MyDrive/Матвейчук Настя/artifacts/models/vision/comparison/yolo11n_best.pt
+yolov8n.pt,0.7047808729929884,0.6960291676837803,0.7290659309795409,0.5871786087480325,/content/drive/MyDrive/Матвейчук Настя/artifacts/models/vision/comparison/yolov8n_best.pt

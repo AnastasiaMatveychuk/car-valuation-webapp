@@ -1,0 +1,48 @@
+{
+  "status": "evaluated",
+  "model": "yolo11n.pt",
+  "selection": "Chosen after a controlled comparison with yolov8n.pt on the same CarDD test split.",
+  "precision": 0.7384483981437246,
+  "recall": 0.6861559452376511,
+  "map50": 0.7382539851761578,
+  "map50_95": 0.601299651963734,
+  "classes": {
+    "scratch": {
+      "precision": 0.6113989979768839,
+      "recall": 0.5439739413680782,
+      "map50": 0.6089375986239577,
+      "map50_95": 0.3573768516750082
+    },
+    "dent": {
+      "precision": 0.6604439832466078,
+      "recall": 0.597457627118644,
+      "map50": 0.6479775798409539,
+      "map50_95": 0.4017277368120696
+    },
+    "crack": {
+      "precision": 0.5655746562947165,
+      "recall": 0.35714285714285715,
+      "map50": 0.4313033117365327,
+      "map50_95": 0.2472727580147925
+    },
+    "glass_shatter": {
+      "precision": 0.8804471017543448,
+      "recall": 0.971830985915493,
+      "map50": 0.9799113190198117,
+      "map50_95": 0.9398982908493044
+    },
+    "lamp_broken": {
+      "precision": 0.7473084082104843,
+      "recall": 0.771530259880834,
+      "map50": 0.8271803087322428,
+      "map50_95": 0.7468705936049764
+    },
+    "tire_flat": {
+      "precision": 0.9655172413793104,
+      "recall": 0.875,
+      "map50": 0.9342137931034484,
+      "map50_95": 0.9146516808262536
+    }
+  },
+  "comparison_report": "detector_comparison.json"
+}

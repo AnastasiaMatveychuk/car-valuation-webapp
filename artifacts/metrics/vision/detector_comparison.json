@@ -1,0 +1,151 @@
+{
+  "protocol": "Две исходные модели обучены с одинаковыми конфигурацией, seed, разбиением CarDD и аугментациями; оценка выполнена на test split.",
+  "data": "/content/vkr_cardd/cardd_yolo/data.yaml",
+  "config": {
+    "models": [
+      "yolo11n.pt",
+      "yolov8n.pt"
+    ],
+    "epochs": 50,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 2,
+    "patience": 15,
+    "seed": 42,
+    "deterministic": true,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "lrf": 0.01,
+    "momentum": 0.937,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 3.0,
+    "hsv_h": 0.015,
+    "hsv_s": 0.7,
+    "hsv_v": 0.4,
+    "degrees": 0.0,
+    "translate": 0.1,
+    "scale": 0.5,
+    "shear": 0.0,
+    "perspective": 0.0,
+    "flipud": 0.0,
+    "fliplr": 0.5,
+    "mosaic": 1.0,
+    "mixup": 0.0,
+    "close_mosaic": 10,
+    "erasing": 0.0
+  },
+  "environment": {
+    "measured_at_utc": "2026-10-31T15:39:31.007806+00:00",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "packages": {
+      "ultralytics": "8.3.0",
+      "torch": "2.11.0+cu130",
+      "numpy": "1.26.4",
+      "PyYAML": "6.0.1"
+    },
+    "gpu": {
+      "name": "Tesla T4",
+      "memory_gib": 14.56,
+      "cuda": "13.0"
+    }
+  },
+  "results": [
+    {
+      "model": "yolo11n.pt",
+      "best_weights": "/content/drive/MyDrive/Матвейчук Настя/artifacts/models/vision/comparison/yolo11n_best.pt",
+      "train_run": "/content/vkr_cardd/runs/detector_comparison/yolo11n",
+      "test_run": "/content/vkr_cardd/runs/detector_comparison/yolo11n_test",
+      "precision": 0.7384483981437246,
+      "recall": 0.6861559452376511,
+      "map50": 0.7382539851761578,
+      "map50_95": 0.601299651963734,
+      "classes": {
+        "scratch": {
+          "precision": 0.6113989979768839,
+          "recall": 0.5439739413680782,
+          "map50": 0.6089375986239577,
+          "map50_95": 0.3573768516750082
+        },
+        "dent": {
+          "precision": 0.6604439832466078,
+          "recall": 0.597457627118644,
+          "map50": 0.6479775798409539,
+          "map50_95": 0.4017277368120696
+        },
+        "crack": {
+          "precision": 0.5655746562947165,
+          "recall": 0.35714285714285715,
+          "map50": 0.4313033117365327,
+          "map50_95": 0.2472727580147925
+        },
+        "glass_shatter": {
+          "precision": 0.8804471017543448,
+          "recall": 0.971830985915493,
+          "map50": 0.9799113190198117,
+          "map50_95": 0.9398982908493044
+        },
+        "lamp_broken": {
+          "precision": 0.7473084082104843,
+          "recall": 0.771530259880834,
+          "map50": 0.8271803087322428,
+          "map50_95": 0.7468705936049764
+        },
+        "tire_flat": {
+          "precision": 0.9655172413793104,
+          "recall": 0.875,
+          "map50": 0.9342137931034484,
+          "map50_95": 0.9146516808262536
+        }
+      }
+    },
+    {
+      "model": "yolov8n.pt",
+      "best_weights": "/content/drive/MyDrive/Матвейчук Настя/artifacts/models/vision/comparison/yolov8n_best.pt",
+      "train_run": "/content/vkr_cardd/runs/detector_comparison/yolov8n",
+      "test_run": "/content/vkr_cardd/runs/detector_comparison/yolov8n_test",
+      "precision": 0.7047808729929884,
+      "recall": 0.6960291676837803,
+      "map50": 0.7290659309795409,
+      "map50_95": 0.5871786087480325,
+      "classes": {
+        "scratch": {
+          "precision": 0.5363520066843552,
+          "recall": 0.6123778501628665,
+          "map50": 0.6146713425602481,
+          "map50_95": 0.38311352654672987
+        },
+        "dent": {
+          "precision": 0.5966282920527503,
+          "recall": 0.5805084745762712,
+          "map50": 0.5852681431177771,
+          "map50_95": 0.36896869413475397
+        },
+        "crack": {
+          "precision": 0.49837698087515747,
+          "recall": 0.4,
+          "map50": 0.44359569597069604,
+          "map50_95": 0.2661506805790833
+        },
+        "glass_shatter": {
+          "precision": 0.875,
+          "recall": 0.9859154929577465,
+          "map50": 0.9882683069548477,
+          "map50_95": 0.9214132474078468
+        },
+        "lamp_broken": {
+          "precision": 0.7912934755870465,
+          "recall": 0.7536231884057971,
+          "map50": 0.8260886489978139,
+          "map50_95": 0.6851482675822
+        },
+        "tire_flat": {
+          "precision": 0.9310344827586207,
+          "recall": 0.84375,
+          "map50": 0.916503448275862,
+          "map50_95": 0.8982772362375812
+        }
+      }
+    }
+  ]
+}

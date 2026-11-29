@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>История оценок</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body class="shell">
+    <main class="page page-tight">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="AUTO VALUE - главная">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-copy"><strong>AUTO VALUE</strong><small>car valuation studio</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Основная навигация">
+          <a href="/#assessment-form">Оценка</a>
+          <a class="is-active" href="/history">История</a>
+          <a href="/docs">API</a>
+        </nav>
+        <a class="header-cta" href="/">Новая оценка <span aria-hidden="true">&#8599;</span></a>
+      </header>
+
+      <section class="result-hero">
+        <div>
+          <p class="eyebrow">Archive / previous assessments</p>
+          <h1>История оценок</h1>
+          <p class="lead">Последние сохранённые расчёты из локальной базы данных.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="secondary-button" href="/">Новая оценка</a>
+        </div>
+      </section>
+
+      <section class="card history-list">
+        {% if history %}
+        {% for item in history %}
+        <a class="history-item" href="/result/{{ item.id }}">
+          <div>
+            <p class="history-title">{{ item.brand }} {{ item.model }}, {{ item.year }}</p>
+            <p class="supporting">{{ item.created_at.strftime('%d.%m.%Y %H:%M:%S') }} UTC</p>
+          </div>
+          <div class="history-metrics">
+            <span>{{ item.mileage }} км</span>
+            <strong>{{ "{:,.0f}".format(item.forecast_price).replace(",", " ") }} ₽</strong>
+            <span>{{ item.photo_count }} фото</span>
+          </div>
+        </a>
+        {% endfor %}
+        {% else %}
+        <p class="supporting">История пока пуста.</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+  </html>

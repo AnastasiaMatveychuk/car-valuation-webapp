@@ -1,0 +1,5 @@
+model,cv_mae_mean,cv_mae_std,best_parameters,parameter_combinations
+GradientBoosting,137283.27431664165,3522.5212002462845,"{'regressor__learning_rate': 0.06, 'regressor__max_depth': 3, 'regressor__min_samples_leaf': 2, 'regressor__n_estimators': 250}",16
+ExtraTrees,141127.46860113033,2295.301633884531,"{'regressor__max_features': 0.7, 'regressor__min_samples_leaf': 3, 'regressor__n_estimators': 180}",8
+RandomForest,141595.4027816818,2778.4586104888353,"{'regressor__max_features': 0.7, 'regressor__min_samples_leaf': 3, 'regressor__n_estimators': 180}",8
+Ridge,148751.8391838334,1415.8311782180256,{'regressor__alpha': 1.0},4

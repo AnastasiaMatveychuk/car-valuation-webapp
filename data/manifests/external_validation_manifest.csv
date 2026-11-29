@@ -1,0 +1,31 @@
+case_id,archive_group,case_number,brand,model,year,mileage,owners_count,body_type,engine_type,engine_volume,transmission,drivetrain,region,trim_level,listed_price_rub,source_note,source_url,captured_at,provenance_status
+KIA_01,Kia Rio,1,Kia,Rio,2017,150000,3,sedan,gasoline,1.6,automatic,fwd,Санкт-Петербург,Comfort,1123100,Цена и параметры считаны с пользовательского снимка объявления,https://auto.ru/cars/used/sale/kia/rio/1160000443-aa957fa1/,2026-10-07,URL и дата сохранения подтверждены архивом исходных материалов
+KIA_02,Kia Rio,2,Kia,Rio,2018,168309,1,hatchback,gasoline,1.6,automatic,fwd,Санкт-Петербург,X-Line,1299000,Цена и параметры считаны с пользовательского снимка объявления
+KIA_03,Kia Rio,3,Kia,Rio,2018,190000,1,hatchback,gasoline,1.6,manual,fwd,Санкт-Петербург,Comfort,1390000,Цена и параметры считаны с пользовательского снимка объявления
+KIA_04,Kia Rio,4,Kia,Rio,2019,247000,1,hatchback,gasoline,1.6,manual,fwd,Санкт-Петербург,Luxe RED Line,990000,Цена и параметры считаны с пользовательского снимка объявления от 10.10.2026
+KIA_05,Kia Rio,5,Kia,Rio,2017,155000,2,sedan,gasoline,1.6,manual,fwd,Санкт-Петербург,Luxe RED Line,1020000,Цена и параметры считаны с пользовательского снимка объявления от 10.10.2026
+KIA_06,Kia Rio,6,Kia,Rio,2020,81000,1,hatchback,gasoline,1.6,automatic,fwd,Санкт-Петербург,Comfort,1550000,Цена и параметры считаны с пользовательского снимка объявления
+KIA_07,Kia Rio,7,Kia,Rio,2019,170000,1,hatchback,gasoline,1.6,automatic,fwd,Санкт-Петербург,Premium,1300000,Цена и параметры считаны с пользовательского снимка объявления
+KIA_08,Kia Rio,8,Kia,Rio,2018,157000,1,sedan,gasoline,1.6,automatic,fwd,Санкт-Петербург,Лига Европы,1250000,Цена и параметры считаны с пользовательского снимка объявления
+KIA_09,Kia Rio,9,Kia,Rio,2017,55000,1,sedan,gasoline,1.6,manual,fwd,Санкт-Петербург,Luxe,1500000,Цена и параметры считаны с пользовательского снимка объявления
+KIA_10,Kia Rio,10,Kia,Rio,2020,146000,1,sedan,gasoline,1.6,automatic,fwd,Санкт-Петербург,Comfort,1650000,Цена и параметры считаны с пользовательского снимка объявления
+HYUNDAI_01,Hyundai Solaris,1,Hyundai,Solaris,2020,124000,2,sedan,gasoline,1.6,automatic,fwd,Санкт-Петербург,Elegance,1490000,Цена и параметры считаны с пользовательского снимка объявления
+HYUNDAI_02,Hyundai Solaris,2,Hyundai,Solaris,2020,55405,1,sedan,gasoline,1.6,automatic,fwd,Санкт-Петербург,Sportline Comfort,1250000,Цена и параметры считаны с пользовательского снимка объявления
+HYUNDAI_03,Hyundai Solaris,3,Hyundai,Solaris,2017,127509,1,sedan,gasoline,1.6,automatic,fwd,Санкт-Петербург,,1044000,Цена и параметры считаны с пользовательского снимка объявления
+HYUNDAI_04,Hyundai Solaris,4,Hyundai,Solaris,2018,142830,1,sedan,gasoline,1.6,automatic,fwd,Санкт-Петербург,,1244000,Цена и параметры считаны с пользовательского снимка объявления
+HYUNDAI_05,Hyundai Solaris,5,Hyundai,Solaris,2020,307700,1,sedan,gasoline,1.6,automatic,fwd,Санкт-Петербург,Active Plus,1150000,Цена и параметры считаны с пользовательского снимка объявления
+HYUNDAI_06,Hyundai Solaris,6,Hyundai,Solaris,2019,184000,2,sedan,gasoline,1.6,automatic,fwd,Санкт-Петербург,Active Plus,1050000,Цена и параметры считаны с пользовательского снимка объявления
+HYUNDAI_07,Hyundai Solaris,7,Hyundai,Solaris,2019,176000,1,sedan,gasoline,1.6,manual,fwd,Санкт-Петербург,Active Plus,1040000,Цена и параметры считаны с пользовательского снимка объявления
+HYUNDAI_08,Hyundai Solaris,8,Hyundai,Solaris,2019,282000,1,sedan,gasoline,1.6,automatic,fwd,Санкт-Петербург,Active Plus,1100000,Цена и параметры считаны с пользовательского снимка объявления
+HYUNDAI_09,Hyundai Solaris,9,Hyundai,Solaris,2019,277214,1,sedan,gasoline,1.6,automatic,fwd,Санкт-Петербург,Active Plus,1350000,Цена и параметры считаны с пользовательского снимка объявления
+HYUNDAI_10,Hyundai Solaris,10,Hyundai,Solaris,2018,250000,2,sedan,gasoline,1.6,automatic,fwd,Санкт-Петербург,Active Plus,1050000,Цена и параметры считаны с пользовательского снимка объявления
+CAMRY_01,Toyota Camry,1,Toyota,Camry,2015,205000,4,sedan,gasoline,3.5,automatic,fwd,Санкт-Петербург,,1749000,Цена и параметры считаны с пользовательского снимка объявления
+CAMRY_02,Toyota Camry,2,Toyota,Camry,2018,146000,2,sedan,gasoline,2.5,automatic,fwd,Санкт-Петербург,Prestige Safety,2290000,Цена и параметры считаны с пользовательского снимка объявления
+CAMRY_03,Toyota Camry,3,Toyota,Camry,2014,220000,2,sedan,gasoline,2.0,automatic,fwd,Санкт-Петербург,Стандарт,1600000,Цена и параметры считаны с пользовательского снимка объявления
+CAMRY_04,Toyota Camry,4,Toyota,Camry,2014,112000,1,sedan,gasoline,2.0,automatic,fwd,Санкт-Петербург,Классик,1950000,Цена и параметры считаны с пользовательского снимка объявления
+CAMRY_05,Toyota Camry,5,Toyota,Camry,2016,170000,2,sedan,gasoline,2.5,automatic,fwd,Санкт-Петербург,,2175000,Цена и параметры считаны с пользовательского снимка объявления
+CAMRY_06,Toyota Camry,6,Toyota,Camry,2014,320000,2,sedan,gasoline,2.5,automatic,fwd,Санкт-Петербург,25 options,1590000,Цена и параметры считаны с пользовательского снимка объявления
+CAMRY_07,Toyota Camry,7,Toyota,Camry,2017,210000,3,sedan,gasoline,2.5,automatic,fwd,Санкт-Петербург,Exclusive,2200000,Цена и параметры считаны с пользовательского снимка объявления
+CAMRY_08,Toyota Camry,8,Toyota,Camry,2014,176700,2,sedan,gasoline,2.5,automatic,fwd,Санкт-Петербург,39 options,1890000,Цена и параметры считаны с пользовательского снимка объявления
+CAMRY_09,Toyota Camry,9,Toyota,Camry,2014,198568,3,sedan,gasoline,2.5,automatic,fwd,Санкт-Петербург,Comfort,1750000,Цена и параметры считаны с пользовательского снимка объявления
+CAMRY_10,Toyota Camry,10,Toyota,Camry,2017,202000,3,sedan,gasoline,2.5,automatic,fwd,Санкт-Петербург,Prestige,1950000,Цена и параметры считаны с пользовательского снимка объявления
