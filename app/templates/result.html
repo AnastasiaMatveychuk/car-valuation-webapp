@@ -11,7 +11,7 @@
       <header class="site-header">
         <a class="brand" href="/" aria-label="AUTO VALUE - главная">
           <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="brand-copy"><strong>AUTO VALUE</strong><small>car valuation studio</small></span>
+          <span class="brand-copy"><strong>AUTO VALUE</strong><small>сервис оценки автомобилей</small></span>
         </a>
         <nav class="site-nav" aria-label="Основная навигация">
           <a href="/#assessment-form">Оценка</a>
@@ -23,7 +23,7 @@
 
       <section class="result-hero">
         <div>
-          <p class="eyebrow">Assessment / #{{ assessment.assessment_id }}</p>
+          <p class="eyebrow">Оценка / №{{ assessment.assessment_id }}</p>
           <h1>{{ assessment.brand }} {{ assessment.model }}, {{ assessment.year }}</h1>
           <p class="lead">Результат сформирован {{ assessment.created_at.strftime('%d.%m.%Y %H:%M:%S') }} UTC.</p>
         </div>
@@ -60,8 +60,8 @@
           <div class="stat-stack">
             <div><span>Фото в заключении</span><strong>{{ assessment.visual_summary.photo_count }}</strong></div>
             <div><span>Выявлено объектов</span><strong>{{ assessment.visual_summary.detections_count }}</strong></div>
-            <div><span>Детектор</span><strong>{{ assessment.detector_mode }}</strong></div>
-            <div><span>Модель цены</span><strong>{{ assessment.price_model_mode }}</strong></div>
+            <div><span>Детектор</span><strong>{{ detector_mode_labels.get(assessment.detector_mode, assessment.detector_mode) }}</strong></div>
+            <div><span>Модель цены</span><strong>{{ price_model_labels.get(assessment.price_model_mode, assessment.price_model_mode) }}</strong></div>
           </div>
         </article>
 
@@ -70,8 +70,8 @@
           <div class="definition-grid">
             {% for key, value in assessment.request_snapshot.items() if key not in ("image_name", "image_names") %}
             <div>
-              <span>{{ key }}</span>
-              <strong>{{ value if value not in (None, "") else "—" }}</strong>
+              <span>{{ request_field_labels.get(key, key) }}</span>
+              <strong>{{ display_request_value(key, value) }}</strong>
             </div>
             {% endfor %}
           </div>

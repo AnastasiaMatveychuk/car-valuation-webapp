@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Runtime data and uploads are created automatically by the application.
+*.db
+data/runtime/
+app/static/uploads/*
+app/static/results/*
+
+# Large local datasets, checkpoints, and Ultralytics run directories.
+CarDD_release/
+runs/
+data/raw/*.csv
+data/prepared/cardd_yolo/images/
+data/prepared/cardd_yolo/labels/
+data/prepared/cardd_yolo/preparation_manifest.json
+artifacts/models/**/*.joblib
+artifacts/models/**/*.pt
